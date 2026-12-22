@@ -207,14 +207,14 @@ Edge Functions handle complex business logic:
 ### Environments
 
 - **Development** - Local development
-- **Staging** - Pre-production testing
-- **Production** - Live application
+- **Preview** - Vercel deployment of each pushed branch, checked before merging
+- **Production** - Live application, deployed from `main`
 
 ### CI/CD Pipeline
 
-- **Automated Testing** - Tests run on every commit
-- **Build Process** - Optimized production builds
-- **Deployment** - Automated deployment to production
+- **Verification** - `bun run build` and tests run locally before pushing (no CI test job)
+- **Build Process** - Vercel builds every pushed branch
+- **Deployment** - Merging a PR into `main` deploys to production; see [DEVELOPMENT_GUIDE.md](./DEVELOPMENT_GUIDE.md#release-flow)
 - **Monitoring** - Performance and error tracking
 
 ## Scalability Considerations
