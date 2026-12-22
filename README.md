@@ -134,7 +134,7 @@ Vista is built with privacy-first principles:
 2. **Write Tests**: Create tests based on documented behavior
 3. **Implement**: Write minimal code to pass tests
 4. **Review**: Ensure compliance with documentation and test coverage
-5. **Deploy**: Use staging environment for validation
+5. **Deploy**: Push a branch and open a PR into `main`; Vercel builds a Preview for validation, and merging the PR deploys to production
 
 ### Code Quality Standards
 

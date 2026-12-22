@@ -322,16 +322,18 @@ vista/
 ## Deployment & Operations
 
 ### Environment Management
-- **Development**: Local development environment
-- **Staging**: Pre-production testing
-- **Production**: Live application environment
+- **Development**: Local development environment (`bun run dev`)
+- **Preview**: A Vercel deployment built for every pushed branch, used to check a change before it merges
+- **Production**: Live application, deployed by Vercel from `main`
 
-### CI/CD Pipeline
-1. **Code Push**: Developer pushes to repository
-2. **Automated Testing**: All tests run automatically
-3. **Build Process**: Application is built and optimized
-4. **Deployment**: Automatic deployment to staging/production
-5. **Health Checks**: Post-deployment verification
+`main` is the only long-lived branch. All environments use the same Supabase project.
+
+### Release Flow
+1. **Branch**: Create a short-lived branch from an up-to-date `main`
+2. **Verify locally**: Run `bun run build` (and the relevant tests); no CI runs tests on push
+3. **Push and open a PR** into `main`: Vercel builds a Preview and comments its URL on the PR
+4. **Review the Preview**, then merge the PR: Vercel deploys `main` to production
+5. **Cleanup**: GitHub deletes the merged branch automatically
 
 ### Monitoring
 - Application performance monitoring
