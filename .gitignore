@@ -25,3 +25,4 @@ dist-ssr
 .claude
 .cursor
 .env
+!.env.example
